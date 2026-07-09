@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Input Multiresponden Penelitian Overweight - Sport Lab</title>
+    <title>Sistem Input Data Penelitian Overweight - Sport Lab</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- SheetJS (XLSX) untuk Export Excel -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -16,6 +18,7 @@
 
     <div class="max-w-6xl mx-auto px-4 py-8">
         
+        <!-- HEADER UTAMA -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 mb-8 text-center relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600"></div>
             <h1 class="text-xl md:text-2xl font-black text-slate-900 uppercase tracking-tight">Sistem Pengumpulan Data Multi-Responden</h1>
@@ -29,15 +32,17 @@
             </div>
         </div>
 
+        <!-- FORM INPUT UTAMA -->
         <form id="researchForm" class="space-y-6" onsubmit="return false;">
             
+            <!-- KARTU 1: DATA IDENTITAS & PERSETUJUAN -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-6">
                 <div>
                     <h2 class="text-base font-bold text-slate-950 flex items-center gap-2">
                         <span class="w-1.5 h-5 bg-blue-600 rounded-full block"></span>
                         A, B & C. Identitas Responden & Persetujuan
                     </h2>
-                    <p class="text-xs text-slate-400 mt-0.5">Isi data dasar individu di bawah ini.</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Isi data dasar individu dan validasi kriteria inklusi di bawah ini.</p>
                 </div>
 
                 <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl text-xs text-slate-600 leading-relaxed">
@@ -60,8 +65,8 @@
                         <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1.5 tracking-wide">Jenis Kelamin</label>
                         <select id="Jenis_Kelamin" required class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none">
                             <option value="">Pilih...</option>
-                            <option value="1">Laki-laki</option>
-                            <option value="2">Perempuan</option>
+                            <option value="1">1 = Laki-laki</option>
+                            <option value="2">2 = Perempuan</option>
                         </select>
                     </div>
                     <div>
@@ -76,13 +81,14 @@
                         <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1.5 tracking-wide">Status Merokok</label>
                         <select id="Merokok" required class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all outline-none">
                             <option value="">Pilih...</option>
-                            <option value="1">Ya</option>
-                            <option value="2">Tidak</option>
+                            <option value="1">1 = Ya</option>
+                            <option value="2">2 = Tidak</option>
                         </select>
                     </div>
                 </div>
             </div>
 
+            <!-- KARTU 2: ANTROPOMETRI & KOMPOSISI TUBUH -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-6">
                 <div>
                     <h2 class="text-base font-bold text-slate-950 flex items-center gap-2">
@@ -100,6 +106,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- PRE TEST -->
                     <div class="p-4 rounded-xl border border-blue-100 bg-blue-50/30 space-y-3">
                         <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-blue-700 bg-blue-100 uppercase rounded">Fase Pre-Test (Minggu 0)</span>
                         <div class="grid grid-cols-3 gap-2">
@@ -109,6 +116,7 @@
                         </div>
                     </div>
 
+                    <!-- POST TEST -->
                     <div class="p-4 rounded-xl border border-emerald-100 bg-emerald-50/30 space-y-3">
                         <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-emerald-700 bg-emerald-100 uppercase rounded">Fase Post-Test (Minggu 8)</span>
                         <div class="grid grid-cols-3 gap-2">
@@ -120,12 +128,14 @@
                 </div>
             </div>
 
+            <!-- KARTU 3: FOOD RECALL 2X24 JAM -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-6">
                 <div>
                     <h2 class="text-base font-bold text-slate-950 flex items-center gap-2">
                         <span class="w-1.5 h-5 bg-amber-500 rounded-full block"></span>
                         E. Rincian Food Recall 2x24 Jam
                     </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Input kalori untuk mendapatkan rata-rata asupan harian subjek.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -152,28 +162,35 @@
                 </div>
             </div>
 
+            <!-- KARTU 4: PEMANTAUAN KEPATUHAN LOG PROGRAM (8 MINGGU) -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-6">
                 <div>
                     <h2 class="text-base font-bold text-slate-950 flex items-center gap-2">
                         <span class="w-1.5 h-5 bg-violet-600 rounded-full block"></span>
-                        F, G & H. Pemantauan Kepatuhan Log Program (8 Minggu)
+                        F, G & H. Pemantauan Kepatuhan Log Program Intervensi (8 Minggu)
                     </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">
+                        Latihan dinilai <strong>Berhasil (1)</strong> jika seluruh parameter terpenuhi. Jika ada salah satu yang <strong>Terlewat (2)</strong>, minggu tersebut otomatis dianggap <strong>Tidak Berhasil (2)</strong>.
+                    </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="grid-weeks-holder"></div>
+                <!-- Log Kontainer Mingguan Memanjang ke Bawah (Rapi & Detail) -->
+                <div class="grid grid-cols-1 gap-4" id="grid-weeks-holder"></div>
 
-                <div class="grid grid-cols-2 gap-4 bg-slate-950 p-3 rounded-xl text-center text-[11px] font-bold">
+                <!-- LIVE COUNTER TOTAL EVALUASI -->
+                <div class="grid grid-cols-2 gap-4 bg-slate-950 p-4 rounded-xl text-center text-[11px] font-bold">
                     <div>
-                        <span class="text-slate-400 uppercase block">Total Minggu Patuh Diet</span>
-                        <span id="lbl-live-diet" class="text-sm text-blue-400 font-black">0 / 8 Minggu</span>
+                        <span class="text-slate-400 uppercase block">Total Minggu Patuh Diet IF</span>
+                        <span id="lbl-live-diet" class="text-sm text-blue-400 font-black">0 / 8 Minggu Patuh</span>
                     </div>
                     <div>
-                        <span class="text-slate-400 uppercase block">Sesi Latihan Terpenuhi</span>
-                        <span id="lbl-live-exercise" class="text-sm text-emerald-400 font-black">0 / 32 Sesi</span>
+                        <span class="text-slate-400 uppercase block">Total Minggu Berhasil Latihan</span>
+                        <span id="lbl-live-exercise" class="text-sm text-emerald-400 font-black">0 / 8 Minggu Berhasil</span>
                     </div>
                 </div>
             </div>
 
+            <!-- TOMBOL SIMPAN KE TABEL -->
             <div class="text-right">
                 <button type="button" onclick="simpanKeDatabaseLokal()" class="w-full md:w-auto px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-sm transition-all cursor-pointer">
                     ➕ Simpan Data Responden Ke Tabel
@@ -181,17 +198,19 @@
             </div>
         </form>
 
+        <!-- AREA DATABASE / TABEL ANTREAN DATA KOLEKTIF -->
         <div class="mt-10 bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                 <div>
                     <h2 class="text-base font-bold text-slate-950">Daftar Tabel Responden Tersimpan</h2>
-                    <p class="text-xs text-slate-400">Data di bawah ini tersimpan sementara di browser dan siap untuk diekspor sekaligus.</p>
+                    <p class="text-xs text-slate-400">Data tersimpan sementara di memori browser dan siap untuk diekspor kolektif ke Excel.</p>
                 </div>
                 <button type="button" onclick="unduhSemuaExcel()" id="btn-download-all" disabled class="px-6 py-2.5 bg-emerald-600 disabled:bg-slate-200 disabled:text-slate-400 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer">
                     📥 Unduh Semua Data (.XLSX)
                 </button>
             </div>
 
+            <!-- TABEL RESPONSIF -->
             <div class="overflow-x-auto border border-slate-200 rounded-xl bg-slate-50">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
@@ -203,13 +222,14 @@
                             <th class="p-3">IMT Pre</th>
                             <th class="p-3">IMT Post</th>
                             <th class="p-3">Δ BB (kg)</th>
-                            <th class="p-3">Rata-rata Energi</th>
+                            <th class="p-3">Kepatuhan Diet</th>
+                            <th class="p-3">Kepatuhan Latihan</th>
                             <th class="p-3 text-center">Aksi</th>
                         </tr>
                     </thead>
                     <tbody id="table-body-database" class="text-slate-700 font-medium">
                         <tr>
-                            <td colspan="9" class="p-6 text-center text-slate-400 italic bg-white">Belum ada data responden yang disimpan. Silakan isi form di atas.</td>
+                            <td colspan="10" class="p-6 text-center text-slate-400 italic bg-white">Belum ada data responden yang disimpan. Silakan isi form di atas.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -218,17 +238,24 @@
 
     </div>
 
+    <!-- LOGIKA UTAMA APLIKASI -->
     <script>
         const waktuMakan = ['Sarapan', 'Selingan Pagi', 'Makan Siang', 'Selingan Sore', 'Makan Malam'];
         const hariNama = ['S', 'S', 'R', 'K', 'J', 'S', 'M'];
         
-        // Database penampung array multiresponden
+        // Array database penampung data kolektif multi-responden
         let databaseResponden = [];
 
+        // Global State internal kuesioner harian
+        let globalMingguPatuhDiet = 0;
+        let globalMingguBerhasilLatihan = 0;
+
+        // Render struktur form otomatis saat web dimuat
         function renderFormFields() {
             const containerWD = document.getElementById('container-weekday');
             const containerWE = document.getElementById('container-weekend');
             
+            // Generate Food Recall Rows
             waktuMakan.forEach((waktu) => {
                 const template = (cls) => `
                     <div class="grid grid-cols-12 gap-2 items-center bg-white p-1.5 rounded-lg border border-slate-200/60">
@@ -240,29 +267,79 @@
                 containerWE.innerHTML += template('val-we-kkal');
             });
 
+            // Generate 8 Minggu Form Kepatuhan Skala Nominal
             const gridHolder = document.getElementById('grid-weeks-holder');
+            gridHolder.innerHTML = ''; // bersihkan
+
             for (let m = 1; m <= 8; m++) {
                 gridHolder.innerHTML += `
-                    <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl space-y-2.5">
-                        <div class="text-[11px] font-bold text-indigo-950 uppercase">Minggu Ke-${m}</div>
-                        <div>
-                            <span class="block text-[9px] font-bold text-slate-400 uppercase mb-1">Diet IF 16:8</span>
-                            <div class="flex gap-1">
-                                ${hariNama.map(h => `
-                                    <label class="flex flex-col items-center flex-1 bg-white border border-slate-200 p-1 rounded text-[9px] cursor-pointer">
-                                        <span class="font-bold text-slate-500">${h}</span>
-                                        <input type="checkbox" class="diet-box-check mgg-${m} w-3 h-3 text-blue-600" onchange="kalkulasiKepatuhanRealtime()">
-                                    </label>`).join('')}
-                            </div>
+                    <div class="bg-white border border-slate-200 p-4 rounded-xl space-y-4 shadow-2xs">
+                        <div class="text-xs font-bold text-indigo-950 uppercase flex justify-between items-center border-b border-slate-100 pb-2">
+                            <span>Minggu Ke-${m}</span>
+                            <span id="status-mgg-${m}" class="px-2 py-0.5 rounded text-[10px] font-black bg-slate-100 text-slate-500">BELUM EVALUASI</span>
                         </div>
-                        <div>
-                            <span class="block text-[9px] font-bold text-slate-400 uppercase mb-1">Kehadiran Latihan</span>
-                            <div class="grid grid-cols-4 gap-1">
-                                ${[1,2,3,4].map(s => `
-                                    <label class="flex items-center justify-center gap-0.5 bg-white border border-slate-200 p-0.5 rounded text-[9px] cursor-pointer">
-                                        <span class="text-slate-500">S${s}</span>
-                                        <input type="checkbox" class="exercise-box-check w-3 h-3 text-emerald-600" onchange="kalkulasiKepatuhanRealtime()">
-                                    </label>`).join('')}
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- EVALUASI DIET IF -->
+                            <div class="bg-slate-50/50 p-3 rounded-lg border border-slate-100">
+                                <span class="block text-[10px] font-bold text-blue-600 uppercase tracking-wide mb-2">A. Hari Kepatuhan Diet IF 16:8 (Minimal 5 Hari Seminggu)</span>
+                                <div class="flex gap-1">
+                                    ${hariNama.map(h => `
+                                        <label class="flex flex-col items-center flex-1 bg-white border border-slate-200 p-1 rounded text-[9px] cursor-pointer hover:border-blue-400">
+                                            <span class="font-bold text-slate-500">${h}</span>
+                                            <input type="checkbox" class="diet-box-check mgg-${m} w-3.5 h-3.5 text-blue-600" onchange="kalkulasiKepatuhanRealtime()">
+                                        </label>`).join('')}
+                                </div>
+                            </div>
+
+                            <!-- EVALUASI PROTOKOL LATIHAN FISIK (SKALA NOMINAL) -->
+                            <div class="bg-slate-50/50 p-3 rounded-lg border border-slate-100 space-y-2">
+                                <span class="block text-[10px] font-bold text-emerald-600 uppercase tracking-wide mb-1">B. Instrumen Pengawasan Kriteria Latihan</span>
+                                
+                                <div class="space-y-1.5 text-[11px]">
+                                    <div class="flex justify-between items-center bg-white p-1.5 rounded border border-slate-150">
+                                        <span class="text-slate-600 font-medium">1. Frekuensi Latihan (4X / Minggu)</span>
+                                        <select class="param-latihan mgg-${m} bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-[10px] font-bold" onchange="kalkulasiKepatuhanRealtime()">
+                                            <option value="1">1 = Terpenuhi</option>
+                                            <option value="2">2 = Terlewat</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex justify-between items-center bg-white p-1.5 rounded border border-slate-150">
+                                        <span class="text-slate-600 font-medium">2. Intensitas Latihan (>70% RM / 1 RM)</span>
+                                        <select class="param-latihan mgg-${m} bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-[10px] font-bold" onchange="kalkulasiKepatuhanRealtime()">
+                                            <option value="1">1 = Terpenuhi</option>
+                                            <option value="2">2 = Terlewat</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex justify-between items-center bg-white p-1.5 rounded border border-slate-150">
+                                        <span class="text-slate-600 font-medium">3. Beban Kerja (15 Repetisi & 3 Set)</span>
+                                        <select class="param-latihan mgg-${m} bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-[10px] font-bold" onchange="kalkulasiKepatuhanRealtime()">
+                                            <option value="1">1 = Terpenuhi</option>
+                                            <option value="2">2 = Terlewat</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex justify-between items-center bg-white p-1.5 rounded border border-slate-150">
+                                        <span class="text-slate-600 font-medium">4. Recovery Antar Sesi (20-30 Detik)</span>
+                                        <select class="param-latihan mgg-${m} bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-[10px] font-bold" onchange="kalkulasiKepatuhanRealtime()">
+                                            <option value="1">1 = Terpenuhi</option>
+                                            <option value="2">2 = Terlewat</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex justify-between items-center bg-white p-1.5 rounded border border-slate-150">
+                                        <span class="text-slate-600 font-medium">5. Recovery Antar Circuit (>90 Detik)</span>
+                                        <select class="param-latihan mgg-${m} bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-[10px] font-bold" onchange="kalkulasiKepatuhanRealtime()">
+                                            <option value="1">1 = Terpenuhi</option>
+                                            <option value="2">2 = Terlewat</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex justify-between items-center bg-white p-1.5 rounded border border-slate-150">
+                                        <span class="text-slate-600 font-medium">6. Distribusi Otot (Melatih Semua Otot)</span>
+                                        <select class="param-latihan mgg-${m} bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-[10px] font-bold" onchange="kalkulasiKepatuhanRealtime()">
+                                            <option value="1">1 = Terpenuhi</option>
+                                            <option value="2">2 = Terlewat</option>
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>`;
@@ -280,22 +357,44 @@
             return rataRata;
         }
 
-        let globalMingguPatuhDiet = 0;
-        let globalTotalSesiLatihan = 0;
-
         function kalkulasiKepatuhanRealtime() {
             let patuhDietCount = 0;
-            for(let m=1; m<=8; m++) {
-                if(document.querySelectorAll(`.diet-box-check.mgg-${m}:checked`).length >= 5) patuhDietCount++;
+            let mingguLatihanBerhasilCount = 0;
+
+            for (let m = 1; m <= 8; m++) {
+                // 1. Hitung Kepatuhan Diet IF
+                let hariDietTercentang = document.querySelectorAll(`.diet-box-check.mgg-${m}:checked`).length;
+                if (hariDietTercentang >= 5) patuhDietCount++;
+
+                // 2. Hitung Kepatuhan Latihan Berdasarkan Skala Nominal Komposit
+                let semuaDropdownParam = document.querySelectorAll(`.param-latihan.mgg-${m}`);
+                let adaYangTerlewat = false;
+
+                semuaDropdownParam.forEach(dropdown => {
+                    if (dropdown.value === "2") {
+                        adaYangTerlewat = true; // Sesuai instruksi: Tidak berhasil apabila salah satu instruksi terlewat
+                    }
+                });
+
+                const statusLabel = document.getElementById(`status-mgg-${m}`);
+                if (adaYangTerlewat) {
+                    statusLabel.innerText = "LATIHAN: TIDAK BERHASIL (2)";
+                    statusLabel.className = "px-2 py-0.5 rounded text-[10px] font-black bg-red-100 text-red-700";
+                } else {
+                    statusLabel.innerText = "LATIHAN: BERHASIL (1)";
+                    statusLabel.className = "px-2 py-0.5 rounded text-[10px] font-black bg-emerald-100 text-emerald-700";
+                    mingguLatihanBerhasilCount++;
+                }
             }
-            let totalLatihan = document.querySelectorAll('.exercise-box-check:checked').length;
+
             globalMingguPatuhDiet = patuhDietCount;
-            globalTotalSesiLatihan = totalLatihan;
-            document.getElementById('lbl-live-diet').innerText = `${patuhDietCount} / 8 Minggu`;
-            document.getElementById('lbl-live-exercise').innerText = `${totalLatihan} / 32 Sesi`;
+            globalMingguBerhasilLatihan = mingguLatihanBerhasilCount;
+
+            document.getElementById('lbl-live-diet').innerText = `${patuhDietCount} / 8 Minggu Patuh`;
+            document.getElementById('lbl-live-exercise').innerText = `${mingguLatihanBerhasilCount} / 8 Minggu Berhasil`;
         }
 
-        // FUNGSI SIMPAN RESPONDEN KE LIST TABEL LOKAL
+        // AKSI SIMPAN DATA RESPONDEN KE LIST TABEL LOKAL
         function simpanKeDatabaseLokal() {
             const form = document.getElementById('researchForm');
             if (!form.checkValidity()) {
@@ -304,9 +403,9 @@
             }
 
             const idRes = document.getElementById('ID_Responden').value;
-            // Validasi duplikasi ID
+            // Cegah duplikasi ID responden dalam satu antrean master data
             if(databaseResponden.some(r => r.ID_Responden.toLowerCase() === idRes.toLowerCase())){
-                alert('ID Responden ini sudah terdaftar di tabel bawah. Gunakan ID unik!');
+                alert('ID Responden ini sudah tersimpan di tabel bawah!');
                 return;
             }
 
@@ -323,42 +422,75 @@
             const ototPre = parseFloat(document.getElementById('MassaOtot_Pre_kg').value);
             const ototPost = parseFloat(document.getElementById('MassaOtot_Post_kg').value);
 
+            // Perhitungan Statistik Otomatis Klinis
             const rataKalori = kalkulasiFoodRecallRealtime();
             const deltaBB = parseFloat((bbPost - bbPre).toFixed(2));
             const imtPre = parseFloat((bbPre / ((tb / 100) ** 2)).toFixed(2));
             const imtPost = parseFloat((bbPost / ((tb / 100) ** 2)).toFixed(2));
             const deltaLemak = parseFloat((lemakPost - lemakPre).toFixed(2));
             const deltaOtot = parseFloat((ototPost - ototPre).toFixed(2));
-            const persenLat = parseFloat(((globalTotalSesiLatihan / 32) * 100).toFixed(1));
 
-            let katDiet = 3; if (globalMingguPatuhDiet === 8) katDiet = 1; else if (globalMingguPatuhDiet >= 4) katDiet = 2;
-            let katLat = (globalTotalSesiLatihan === 32) ? 1 : 2;
+            // Klasifikasi Codebook Skala Nominal Akhir untuk Analisis SPSS
+            // Kategori Kepatuhan Diet (1 = Patuh Penuh 8 Mgg, 2 = Cukup Patuh 4-7 Mgg, 3 = Tidak Patuh <4 Mgg)
+            let katDiet = 3; 
+            if (globalMingguPatuhDiet === 8) katDiet = 1; 
+            else if (globalMingguPatuhDiet >= 4) katDiet = 2;
+
+            // Kategori Kepatuhan Latihan Global (1 = Berhasil jika 8 minggu 100% terpenuhi, 2 = Tidak Berhasil jika ada minggu yang terlewat)
+            let katLatGlobal = (globalMingguBerhasilLatihan === 8) ? 1 : 2;
+
+            // Kategori Keberhasilan Klinis
             let katBB = (deltaBB <= -1.8 && deltaBB >= -4.0) ? 1 : 2;
             let katLemak = (deltaLemak <= -5.0) ? 1 : 2;
             function cekKatIMT(v) { if (v < 18.5) return 1; if (v < 25.0) return 2; if (v < 27.0) return 3; return 4; }
 
-            // Bungkus satu data responden ke objek JSON
+            // Kumpulkan data ke satu objek record
             const record = {
-                "ID_Responden": idRes, "Nama_Inisial": nama, "Jenis_Kelamin": jk, "Usia_Tahun": usia, "Prodi_Angkatan": prodi, "Merokok": merokok,
-                "TB_cm": tb, "BB_Pre_kg": bbPre, "BB_Post_kg": bbPost, "Delta_BB_kg": deltaBB, "IMT_Pre": imtPre, "IMT_Post": imtPost,
-                "PersenLemak_Pre": lemakPre, "PersenLemak_Post": lemakPost, "Delta_PersenLemak": deltaLemak, "MassaOtot_Pre_kg": ototPre,
-                "MassaOtot_Post_kg": ototPost, "Delta_MassaOtot_kg": deltaOtot, "Rata_Rata_Energi_kkal": rataKalori,
-                "Jumlah_Minggu_Patuh_Diet": globalMingguPatuhDiet, "Kategori_Kepatuhan_Diet": katDiet, "Jumlah_Sesi_Latihan_Terpenuhi": globalTotalSesiLatihan,
-                "Persen_Kehadiran_Latihan": persenLat, "Kategori_Kepatuhan_Latihan": katLat, "Kategori_Keberhasilan_BB": katBB, "Kategori_Keberhasilan_Lemak": katLemak,
-                "Kategori_IMT_Pre": cekKatIMT(imtPre), "Kategori_IMT_Post": cekKatIMT(imtPost)
+                "ID_Responden": idRes,
+                "Nama_Inisial": nama,
+                "Jenis_Kelamin": jk,
+                "Usia_Tahun": usia,
+                "Prodi_Angkatan": prodi,
+                "Merokok": merokok,
+                "TB_cm": tb,
+                "BB_Pre_kg": bbPre,
+                "BB_Post_kg": bbPost,
+                "Delta_BB_kg": deltaBB,
+                "IMT_Pre": imtPre,
+                "IMT_Post": imtPost,
+                "PersenLemak_Pre": lemakPre,
+                "PersenLemak_Post": lemakPost,
+                "Delta_PersenLemak": deltaLemak,
+                "MassaOtot_Pre_kg": ototPre,
+                "MassaOtot_Post_kg": ototPost,
+                "Delta_MassaOtot_kg": deltaOtot,
+                "Rata_Rata_Energi_kkal": rataKalori,
+                "Jumlah_Minggu_Patuh_Diet": globalMingguPatuhDiet,
+                "Kategori_Kepatuhan_Diet": katDiet,
+                "Jumlah_Minggu_Berhasil_Latihan": globalMingguBerhasilLatihan,
+                "Kategori_Kepatuhan_Latihan_Global": katLatGlobal,
+                "Kategori_Keberhasilan_BB": katBB,
+                "Kategori_Keberhasilan_Lemak": katLemak,
+                "Kategori_IMT_Pre": cekKatIMT(imtPre),
+                "Kategori_IMT_Post": cekKatIMT(imtPost)
             };
 
             databaseResponden.push(record);
             refreshTabelUI();
             
-            // Reset form input agar siap mengisi responden selanjutnya
+            // Reset Form Atas
             form.reset();
             document.querySelectorAll('input[type="number"], input[type="text"]').forEach(el => el.value = '');
             document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
+            
+            // Set ulang dropdown latihan ke default '1 = Terpenuhi'
+            document.querySelectorAll('.param-latihan').forEach(dropdown => dropdown.value = "1");
+
+            // Reset hitungan realtime display
             kalkulasiFoodRecallRealtime();
             kalkulasiKepatuhanRealtime();
             
-            alert(`Berhasil menyimpan data responden: ${nama}. Form telah di-reset untuk pengisian berikutnya.`);
+            alert(`Data responden "${nama}" berhasil disimpan ke tabel sementara! Form telah dikosongkan untuk pengisian orang berikutnya.`);
         }
 
         function refreshTabelUI() {
@@ -366,7 +498,7 @@
             const btnDownload = document.getElementById('btn-download-all');
             
             if(databaseResponden.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400 italic bg-white">Belum ada data responden yang disimpan. Silakan isi form di atas.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="10" class="p-6 text-center text-slate-400 italic bg-white">Belum ada data responden yang disimpan. Silakan isi form di atas.</td></tr>`;
                 btnDownload.disabled = true;
                 return;
             }
@@ -374,27 +506,32 @@
             btnDownload.disabled = false;
             tbody.innerHTML = '';
             
-            databaseResponden.forEach((res, index) => {
+            databaseResponden.forEach((res, idx) => {
                 tbody.innerHTML += `
                     <tr class="bg-white border-b border-slate-150 hover:bg-slate-50/80 transition-colors">
                         <td class="p-3 font-bold text-slate-900">${res.ID_Responden}</td>
                         <td class="p-3">${res.Nama_Inisial}</td>
-                        <td class="p-3">${res.Jenis_Kelamin === 1 ? 'L' : 'P'}</td>
+                        <td class="p-3">${res.Jenis_Kelamin === 1 ? 'Laki-laki' : 'Perempuan'}</td>
                         <td class="p-3">${res.Usia_Tahun} thn</td>
                         <td class="p-3">${res.IMT_Pre}</td>
                         <td class="p-3">${res.IMT_Post}</td>
                         <td class="p-3 font-semibold ${res.Delta_BB_kg < 0 ? 'text-emerald-600' : 'text-slate-700'}">${res.Delta_BB_kg} kg</td>
-                        <td class="p-3">${res.Rata_Rata_Energi_kkal.toFixed(1)} kkal</td>
+                        <td class="p-3"><span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-bold">${res.Jumlah_Minggu_Patuh_Diet} Mgg</span></td>
+                        <td class="p-3">
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${res.Kategori_Kepatuhan_Latihan_Global === 1 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}">
+                                ${res.Kategori_Kepatuhan_Latihan_Global === 1 ? '1 = Berhasil' : '2 = Terlewat'}
+                            </span>
+                        </td>
                         <td class="p-3 text-center">
-                            <button onclick="hapusRecord(${index})" class="text-red-500 hover:text-red-700 font-bold px-2 py-1 rounded bg-red-50 hover:bg-red-100 transition-all">Hapus</button>
+                            <button onclick="hapusRecord(${idx})" class="text-red-500 hover:text-red-700 font-bold px-2 py-0.5 rounded bg-red-50 hover:bg-red-100 transition-all">Hapus</button>
                         </td>
                     </tr>`;
             });
         }
 
-        function hapusRecord(index) {
-            if(confirm("Apakah Anda yakin ingin menghapus data responden ini dari antrean?")) {
-                databaseResponden.splice(index, 1);
+        function hapusRecord(idx) {
+            if(confirm("Hapus responden ini dari antrean tabel?")) {
+                databaseResponden.splice(idx, 1);
                 refreshTabelUI();
             }
         }
@@ -402,18 +539,19 @@
         function unduhSemuaExcel() {
             if(databaseResponden.length === 0) return;
             
-            // Konversi array database objek ke worksheet kolektif
+            // Konversi seluruh isi database array objek ke file spreadsheet
             const ws = XLSX.utils.json_to_sheet(databaseResponden);
             const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "Master_Data_Penelitian");
+            XLSX.utils.book_append_sheet(wb, ws, "Master_Kolektif_Penelitian");
             
-            const timestamp = new Date().toISOString().slice(0,10);
-            XLSX.writeFile(wb, `Master_Rekap_Kolektif_${timestamp}.xlsx`);
+            const fileDate = new Date().toISOString().slice(0,10);
+            XLSX.writeFile(wb, `Master_Data_Overweight_Kolektif_${fileDate}.xlsx`);
         }
 
         window.onload = () => {
             renderFormFields();
             kalkulasiFoodRecallRealtime();
+            kalkulasiKepatuhanRealtime();
         };
     </script>
 </body>
